@@ -91,7 +91,7 @@ nav a:hover, .text-link:hover { color: var(--lime); }
 .down { transform: rotate(90deg); }
 .up { transform: rotate(-90deg); }
 .left { transform: rotate(180deg); }
-.opening, .agent, .inside { background: var(--black) url("wall.webp") center / cover; }
+.opening, .inside { background: var(--black) url("wall.webp") center / cover; }
 .opening { overflow: clip; }
 .hero {
   isolation: isolate;
@@ -148,7 +148,7 @@ h1, h2, .stat strong, .tape {
   line-height: 1.42;
   max-width: 24em;
   width: 88%;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: #dfdfdb;
   margin-top: clamp(14px, 1.25vw, 22px);
 }
@@ -166,23 +166,25 @@ h1, h2, .stat strong, .tape {
   position: relative;
   display: flex;
   justify-content: center;
-  gap: 2.15vw;
+  gap: 1.7vw;
   padding-block: .8em;
   margin: -1.15vw -3vw 1.25vw;
   background: var(--lime);
   color: var(--black);
-  font-size: 1.98vw;
+  font-size: 1.81vw;
   letter-spacing: .01em;
   transform: rotate(-1.25deg);
   white-space: nowrap;
 }
-.tape span { display: flex; align-items: center; gap: 2.15vw; }
+.tape span { display: flex; align-items: center; gap: 1.7vw; }
+.tape::before,
 .tape span::after {
   content: "";
   background: url("star.webp") center / contain no-repeat;
   width: 1.22em;
   height: 1.22em;
   filter: brightness(0);
+  flex-shrink: 0;
 }
 .split {
   display: grid;
@@ -245,7 +247,6 @@ em { color: var(--lime); font-style: normal; }
 .playbook details[open] summary::after { content: "−"; background: var(--lime); }
 .playbook summary:hover::after { background: var(--black); color: var(--lime); }
 .playbook details p:not(.eyebrow) { margin: 0 1.6rem 1.5rem 3rem; font-size: clamp(1rem, 1.18vw, 1.25rem); }
-.agent { background: none; }
 .agent .button { margin-top: 2rem; }
 .portrait {
   width: min(92%, 450px);
@@ -276,7 +277,7 @@ small { color: #bfbfbb; font-size: .9rem; }
   .masthead > nav { display: none; }
   .outline { margin-left: auto; }
   .menu { display: contents; }
-  .menu summary { width: 44px; padding: 16px 0 16px 14px; margin-left: 6px; }
+  .menu summary { width: 44px; padding: 26px 0 26px 14px; margin-left: 6px; }
   .menu summary::before, .menu summary::after {
     display: block;
     content: "";
@@ -287,7 +288,7 @@ small { color: #bfbfbb; font-size: .9rem; }
   }
   .menu[open] summary::before { transform: translateY(4px) rotate(45deg); }
   .menu[open] summary::after { transform: translateY(-4px) rotate(-45deg); }
-  .menu nav { width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1rem; }
+  .menu nav { width: var(--page); flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1rem; }
   .menu nav a { border-top: 1px solid var(--line); }
   .pitch { width: 52%; }
   .intro { width: 96%; }
@@ -311,8 +312,9 @@ small { color: #bfbfbb; font-size: .9rem; }
   .actions .button { font-size: .95rem; min-height: 3.15em; }
   .actions .text-link { font-size: .91rem; gap: .55em; }
   .atlas { position: relative; display: block; width: min(120%, 550px); right: auto; margin: .65rem 0 -.5rem 50%; transform: translateX(-50%); }
-  .tape { font-size: clamp(18px, 3.9vw, 26px); margin: 0 -5vw 2.5vw; gap: 1.1em; transform: rotate(-2.5deg); }
-  .tape span { gap: 1.1em; }
+  .tape { font-size: 4.4vw; margin: 0 -5vw 2.5vw; gap: .8em; transform: rotate(-2.5deg); }
+  .tape span { gap: .8em; }
+  .tape span:nth-child(n+3) { display: none; }
   .split { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 4rem; }
   h2 { font-size: clamp(2.5rem, 10vw, 3.6rem); }
   .stat { padding-top: 1.5rem; }
