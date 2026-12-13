@@ -1,6 +1,6 @@
 # The Operators
 
-The public website for The Operators, agent and manager to 100x AI talent.
+The Operators develops and represents AI-native builders with the goal of helping them reach the top 1% of AI talent.
 
 Durkin and a team of humans and AIs support Career, Network, EA, Health, Finances, and Travel.
 

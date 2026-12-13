@@ -7,9 +7,11 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'dist'
 BASE=os.environ.get('BASE_PATH','').rstrip('/')
 ORIGIN=os.environ.get('SITE_ORIGIN','https://www.theoperators.co').rstrip('/')
-SOCIAL_IMAGE='operators-social-20260925.jpg'
-SOCIAL_ALT='The Operators: Agent and manager to 100x AI talent, beside a vibrant Atlas graffiti mural.'
-PUBLIC_ASSETS=('site.css','favicon.svg','operators-logo.png','durkin.png','graffiti.jpg','atlas-nyc-graffiti.png',SOCIAL_IMAGE,'marker.ttf','FONT-LICENSE-Marker.txt','knewave.ttf','FONT-LICENSE-Knewave.txt')
+SOCIAL_IMAGE='agency.jpg'
+SOCIAL_ALT='The Operators: The sports agency for tech talent. Atlas carries the world on his shoulders.'
+PUBLIC_ASSETS=('site.css','favicon.svg','operators-logo.png','durkin.png','atlas.webp',
+               'tech-talent.webp','wall.webp','circle.webp',SOCIAL_IMAGE,
+               'anton.woff2','FONT-LICENSE-Anton.txt','dm-sans.woff2','FONT-LICENSE-DMSans.txt')
 
 class PageMetadata(HTMLParser):
     def __init__(self, page):
@@ -41,9 +43,7 @@ def social_metadata(page, url):
 if OUT.exists():shutil.rmtree(OUT)
 (OUT/'assets').mkdir(parents=True)
 for filename in PUBLIC_ASSETS:shutil.copy2(ROOT/'assets'/filename,OUT/'assets'/filename)
-css=(OUT/'assets/site.css').read_text().replace("url('/assets/graffiti.jpg')","url(graffiti.jpg)").replace("url('/assets/boston-graffiti-v2.png')","url(boston-graffiti-v2.png)")
-css=re.sub(r"url\((['\"]?)/assets/",r"url(\1",css)
-(OUT/'assets/site.css').write_text(css)
+css=(OUT/'assets/site.css').read_text()
 version=hashlib.sha256(css.encode()).hexdigest()[:10]
 for source,path in [('home.html','/'),('learn-more.html','/learn-more/')]:
     page=(ROOT/source).read_text()
@@ -61,5 +61,22 @@ for source,path in [('home.html','/'),('learn-more.html','/learn-more/')]:
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+html.escape(ORIGIN+BASE+'/')+'</loc></url><url><loc>'+html.escape(ORIGIN+BASE+'/learn-more/')+'</loc></url></urlset>')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+BASE+'/sitemap.xml\n')
 # Do not block archived routes in robots: crawlers must be able to observe their 404 status.
-(OUT/'404.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e4dfd6"><meta name="robots" content="noindex"><title>Page not found | The Operators</title><link rel="icon" href="'+BASE+'/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="'+BASE+'/assets/site.css"></head><body class="talent-edition"><a class="skip" href="#main">Skip to content</a><header class="header"><a aria-label="The Operators home" class="original-brand" href="'+BASE+'/"><img alt="The Operators" height="300" src="'+BASE+'/assets/operators-logo.png" width="1000"></a><p class="header-place">Boston</p><a class="nav-cta" href="'+BASE+'/learn-more/">Learn More</a></header><main class="page-hero" id="main"><img class="missing-hero" alt="The Operators: Agent and manager to 100x AI talent, beside a vibrant Atlas graffiti mural." height="630" src="'+BASE+'/assets/operators-social-20260925.jpg" width="1200"><p class="small">404 / Page not found</p><h1>This page is no longer available.</h1><a class="button" href="'+BASE+'/">The Operators</a></main><footer><div class="footer-top"><a aria-label="The Operators home" class="original-brand" href="'+BASE+'/"><img alt="The Operators" height="300" src="'+BASE+'/assets/operators-logo.png" width="1000"></a><p class="footer-sign">Boston. Agent and manager to 100x AI talent.</p></div><div class="footer-bottom"><span>© 2026 The Operators. Boston.</span><a href="'+BASE+'/learn-more/">Learn More</a></div></footer></body></html>')
+(OUT/'404.html').write_text(f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | The Operators</title>
+  <link rel="icon" href="{BASE}/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{BASE}/assets/site.css?v={version}">
+</head>
+<body class="inside">
+  <main class="wrap missing">
+    <a class="brand" href="{BASE}/"><img alt="The Operators" height="300" src="{BASE}/assets/operators-logo.png" width="1000"></a>
+    <h1><em>404</em> / Page not found</h1>
+    <a class="button" href="{BASE}/"><span class="arrow left" aria-hidden="true"></span> Back home</a>
+  </main>
+</body>
+</html>''')
 print('Built homepage, Learn More, one 404 response page, and '+str(len(PUBLIC_ASSETS))+' allowed assets. No archive content is included.')
