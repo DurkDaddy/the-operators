@@ -56,12 +56,14 @@ for name,p in pages.items():
  if re.search(r'\bRyan\b|Talk to Durkin|contact@|Your life\.|Your rules\.',words):errors.append('Retired name or contact text '+name)
 files=[str(f.relative_to(OUT)) for f in OUT.rglob('*') if f.is_file()]
 allowed={'index.html','learn-more/index.html','404.html','sitemap.xml','robots.txt','.nojekyll'}|{'assets/'+s for s in [
- 'site.css','favicon.svg','wordmark.webp','durkin.png','atlas.webp','tech-talent.webp','ink.webp',
- 'wall.webp','star.webp','circle.webp','agency.jpg','anton.woff2','FONT-LICENSE-Anton.txt',
+ 'site.css','favicon.svg','operators-logo.png','durkin.png','atlas.webp','tech-talent.webp',
+ 'wall.webp','circle.webp','agency.jpg','anton.woff2','FONT-LICENSE-Anton.txt',
  'dm-sans.woff2','FONT-LICENSE-DMSans.txt']}
 if set(files)!=allowed:errors.append('Public files differ from allowlist: '+str(set(files)^allowed))
 if (OUT/'sitemap.xml').read_text().count('<loc>')!=2:errors.append('Sitemap must contain only homepage and Learn More')
 if BASE+'/assets/atlas.webp' not in pages['index.html'].refs:errors.append('Atlas artwork is missing')
+for name,p in {**pages,'404.html':Page((OUT/'404.html').read_text())}.items():
+ if BASE+'/assets/operators-logo.png' not in p.refs:errors.append('Original three-circle logo is missing on '+name)
 for asset in re.findall(r'url\(["\']?([^"\')]+)',(OUT/'assets/site.css').read_text()):
  if 'assets/'+asset not in files:errors.append('Missing stylesheet asset '+asset)
 if not BASE:
