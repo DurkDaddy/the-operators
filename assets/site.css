@@ -160,7 +160,7 @@ nav a:hover, .text-link:hover { color: var(--red); }
   padding-block: clamp(76px, 8.6vw, 145px);
 }
 h2, .inside h1 { font-size: clamp(2.6rem, 4.1vw, 4.3rem); letter-spacing: -.04em; line-height: 1.08; text-wrap: balance; }
-h2 span { white-space: nowrap; }
+.intro span, h2 span { white-space: nowrap; }
 em { color: var(--red); font-style: normal; }
 .split p:not(.eyebrow) {
   font-size: clamp(1.05rem, 1.28vw, 1.36rem);
