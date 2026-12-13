@@ -2,7 +2,7 @@
 
 The Operators develops and represents AI-native builders with the goal of helping them reach the top 1% of AI talent.
 
-Durkin and a team of humans and AIs support Career, Network, EA, Health, Finances, and Travel.
+Durkin and his team support Career, Network, Health, Finances, and Life. Life includes executive assistance, travel, experiences, and community.
 
 ## Build
 

@@ -182,7 +182,6 @@ em { color: var(--red); font-style: normal; }
 .paper { background: var(--paper); color: var(--black); }
 .paper .eyebrow::before { background: var(--deep-red); }
 .phase { align-items: start; }
-.phase + .phase { border-top: 1px solid #16161655; }
 .phase p:not(.eyebrow) { color: #383836; }
 .playbook { counter-reset: play; border-top: 1px solid #16161688; }
 .playbook details { border-bottom: 1px solid #16161655; counter-increment: play; }
@@ -195,7 +194,6 @@ em { color: var(--red); font-style: normal; }
   font-weight: 700;
   letter-spacing: -.04em;
 }
-.playbook h3 { font: inherit; }
 .playbook summary::before {
   content: counter(play, decimal-leading-zero);
   font-size: .86rem;
@@ -213,6 +211,46 @@ em { color: var(--red); font-style: normal; }
 .playbook details[open] summary::after { content: "−"; color: var(--deep-red); }
 .playbook summary:hover::after { background: var(--black); color: var(--paper); }
 .playbook details p:not(.eyebrow) { margin: 0 1.6rem 1.5rem 3rem; font-size: clamp(1rem, 1.18vw, 1.25rem); }
+#representation {
+  background: linear-gradient(#171717c9, #171717f5), url("wall.webp") center / cover;
+  padding-block: clamp(4rem, 6.5vw, 7rem);
+  border-bottom: 1px solid var(--line);
+}
+#representation header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4.5vw, 5rem);
+}
+.play { width: 27%; color: #d2d1cb; transform: rotate(-5deg); }
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2rem, 3.3vw, 3.5rem);
+}
+.benefits svg {
+  display: block;
+  width: clamp(2rem, 2.8vw, 3rem);
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.benefits h3 {
+  margin: .6em 0 .35em;
+  font: 400 clamp(1.75rem, 2.45vw, 2.65rem)/1.15 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+.benefits p {
+  color: #d4d4d1;
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
 .agent .button { margin-top: 2rem; }
 .portrait {
   width: min(92%, 450px);
@@ -236,6 +274,17 @@ small { color: #bfbfbb; font-size: .9rem; }
   .atlas { width: 61%; right: -8%; }
   .split { gap: 6%; }
   .stat strong { font-size: 10vw; }
+  .benefits { display: block; padding-top: 0; }
+  .benefits article {
+    display: grid;
+    grid-template-columns: auto 24% 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+  }
+  .benefits article + article { border-top: 1px solid var(--line); }
+  .benefits article:last-child { padding-bottom: 0; }
+  .benefits h3 { margin: 0; }
 }
 @media (max-width: 900px) {
   .masthead { flex-wrap: wrap; min-height: 74px; }
@@ -283,6 +332,10 @@ small { color: #bfbfbb; font-size: .9rem; }
   .stat figcaption { margin-top: 2.25rem; }
   .playbook summary::before { width: 2.2rem; }
   .playbook details p:not(.eyebrow) { margin-inline: 2.2rem .5rem; }
+  .play { display: none; }
+  .benefits article { grid-template-columns: auto 1fr; gap: .65rem 1rem; }
+  .benefits p { grid-column: 2; }
+  .benefits svg { width: 1.7rem; }
   .portrait { width: min(84%, 345px); }
   footer .wrap { padding-block: 1.7rem; flex-wrap: wrap; gap: .7rem; }
   footer .brand { width: 130px; }
