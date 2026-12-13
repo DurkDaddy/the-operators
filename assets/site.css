@@ -333,6 +333,7 @@ small { color: #bfbfbb; font-size: .9rem; }
   .playbook summary::before { width: 2.2rem; }
   .playbook details p:not(.eyebrow) { margin-inline: 2.2rem .5rem; }
   .play { display: none; }
+  #representation h2 { font-size: clamp(1.6rem, 8.25vw, 3rem); }
   .benefits article { grid-template-columns: auto 1fr; gap: .65rem 1rem; }
   .benefits p { grid-column: 2; }
   .benefits svg { width: 1.7rem; }
