@@ -9,8 +9,9 @@ BASE=os.environ.get('BASE_PATH','').rstrip('/')
 ORIGIN=os.environ.get('SITE_ORIGIN','https://www.theoperators.co').rstrip('/')
 SOCIAL_IMAGE='agency.jpg'
 SOCIAL_ALT='The Operators: The sports agency for tech talent. Atlas carries the world on his shoulders.'
-PUBLIC_ASSETS=('site.css','favicon.svg','operators-logo.png','durkin.png','atlas.webp',
-               'tech-talent.webp','wall.webp','circle.webp',SOCIAL_IMAGE,
+PUBLIC_ASSETS=('site.css','favicon.svg','operators-logo-dark.png','durkin.png',
+               'atlas-hero.mp4','atlas-hero.webm','atlas-hero-poster.jpg',
+               'boston.jpg','new-york.jpg','tech-talent.webp','circle.webp',SOCIAL_IMAGE,
                'anton.woff2','FONT-LICENSE-Anton.txt','dm-sans.woff2','FONT-LICENSE-DMSans.txt')
 
 class PageMetadata(HTMLParser):
@@ -73,7 +74,7 @@ for source,path in [('home.html','/'),('learn-more.html','/learn-more/')]:
 </head>
 <body class="inside">
   <main class="wrap missing">
-    <a class="brand" href="{BASE}/"><img alt="The Operators" height="300" src="{BASE}/assets/operators-logo.png" width="1000"></a>
+    <a class="brand" href="{BASE}/"><img alt="The Operators" height="300" src="{BASE}/assets/operators-logo-dark.png" width="1000"></a>
     <h1><em>404</em> / Page not found</h1>
     <a class="button" href="{BASE}/"><span class="arrow left" aria-hidden="true"></span> Back home</a>
   </main>
